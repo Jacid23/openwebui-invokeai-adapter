@@ -1,0 +1,87 @@
+# ===========================================================
+#  OpenWebUI -> InvokeAI Adapter — Defaults
+# ===========================================================
+#  Edit this file to change image-generation defaults.
+#  The adapter re-reads it on every request, so no restart
+#  is needed for setting changes.  (Restart only if you
+#  change [server] host/port.)
+# ===========================================================
+
+
+[server]
+# Where THIS adapter listens.
+#   host = 0.0.0.0   -> reachable from other machines on the LAN
+#   host = 127.0.0.1 -> only reachable from this same PC
+# Open WebUI lives on another machine, so leave host = 0.0.0.0
+# and point Open WebUI at:
+#   http://<this-pc-LAN-IP>:9092/v1     (e.g. http://192.168.1.100:9092/v1)
+host = 0.0.0.0
+port = 9092
+# Open WebUI sends "Authorization: Bearer <key>" — must match.
+# Leave blank to disable auth.
+api_key = sk-local
+
+
+[invokeai]
+# Where InvokeAI is running
+url = http://127.0.0.1:9091
+
+
+[settings]
+# Image dimensions
+width = 1024
+height = 1024
+
+# Generation parameters
+num_steps = 25
+guidance = 3.5
+scheduler = euler
+
+# Seed: -1 = random per request
+seed = -1
+
+# Flux T5 sequence length
+t5_max_seq_len = 512
+
+# How long to wait for InvokeAI to finish each image
+poll_interval = 1.0
+poll_timeout = 600
+
+
+[model]
+# Main FLUX model name (exact or partial match)
+# Leave blank to auto-pick the first FLUX main model found.
+name =
+
+
+[encoders]
+# Pin which VAE / T5 / CLIP submodels to use.
+# Names are matched exact-then-partial against InvokeAI's installed models.
+# Leave blank to auto-pick the first one found of each type.
+vae = ae
+t5_encoder = t5_base_encoder
+clip_embed = clip-vit-large-patch14
+
+
+# ===========================================================
+#  LoRAs — up to 4 slots. Each slot can list one or more
+#  LoRA names (one per line) and a shared weight.
+#  All LoRAs across all slots are applied together.
+#  Leave a slot empty to skip it.
+# ===========================================================
+
+[lora_1]
+weight = 1.0
+# Add LoRA names below (one per line):
+
+
+[lora_2]
+weight = 1.0
+
+
+[lora_3]
+weight = 1.0
+
+
+[lora_4]
+weight = 1.0
